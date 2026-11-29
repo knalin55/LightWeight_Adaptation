@@ -373,9 +373,9 @@ def main(args: argparse.Namespace) -> None:
         param.requires_grad = False
     for param in model.classifier.parameters():
         param.requires_grad = True
-    if args.exp == "lwadapt":
-        for param in model.head.parameters():
-            param.requires_grad = True
+    # if args.exp == "lwadapt":
+    #     for param in model.head.parameters():
+    #         param.requires_grad = True
 
     def hp_tuning(model):
         """Search learning rate, weight decay and batch size with Optuna."""
