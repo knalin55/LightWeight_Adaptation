@@ -376,17 +376,17 @@ def main(args: argparse.Namespace) -> None:
         return trainer
 
 
-    # The encoder stays frozen: only the new classification head (and, for the
-    # projection-layer models, the LM head) is trained, so the score measures
+    # The encoder stays frozen: only the new classification head 
+    # is trained, so the score measures
     # the quality of the adapted representations rather than of fine-tuning.
     model = init_model(mname, args.mpath, args.exp, id2label=id2label, label2id=label2id, device_map="cuda:0")
     for param in model.parameters():
         param.requires_grad = False
     for param in model.classifier.parameters():
         param.requires_grad = True
-    if args.exp == "lwadapt":
-        for param in model.head.parameters():
-            param.requires_grad = True
+    # if args.exp == "lwadapt":
+    #     for param in model.head.parameters():
+    #         param.requires_grad = True
 
 
     def hp_tuning(model):
@@ -430,8 +430,8 @@ def main(args: argparse.Namespace) -> None:
 
     # Re-enable the line below to search again; the values kept here are the
     # result of a previous search.
-    # best_hp = hp_tuning(model)
-    best_hp = {'learning_rate': 0.033527217498329646, 'weight_decay': 0.013041151276917965, 'per_device_train_batch_size': 2}
+    best_hp = hp_tuning(model)
+    # best_hp = {'learning_rate': 0.033527217498329646, 'weight_decay': 0.013041151276917965, 'per_device_train_batch_size': 2}
     lr = best_hp["learning_rate"]
     wd = best_hp["weight_decay"]
     bs = best_hp["per_device_train_batch_size"]
